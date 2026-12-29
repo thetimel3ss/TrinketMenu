@@ -1208,7 +1208,7 @@ function TrinketMenu.WriteWornCooldowns()
 		local now = GetTime()
 		for i=0,1 do
 			local cd = GetTrinketCooldown(i+1)
-			if cd ~= -1 and cd.isOnCooldown == 1 then
+			if type(cd) == "table" and cd.isOnCooldown == 1 then
 				TrinketMenu.WriteCooldown(_G["TrinketMenu_Trinket"..i.."Time"], now, cd.cooldownRemainingMs / 1000)
 			else
 				TrinketMenu.WriteCooldown(_G["TrinketMenu_Trinket"..i.."Time"], 0, 0)

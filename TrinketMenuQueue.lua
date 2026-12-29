@@ -371,7 +371,7 @@ function TrinketMenu.TrinketNearReady(bag,slot,itemId)
 	if TrinketMenu.hasNampower and not slot and (bag==13 or bag==14) then
 		local trinketSlot = bag - 12 -- Convert 13/14 to 1/2
 		local cd = GetTrinketCooldown(trinketSlot)
-		if cd ~= -1 then
+		if type(cd) == "table" then
 			return (cd.isOnCooldown == 0 or cd.cooldownRemainingMs <= 30000) and 1 or nil
 		end
 	end
@@ -407,7 +407,7 @@ function TrinketMenu.GetCooldownRemaining(invSlot)
 	if TrinketMenu.hasNampower then
 		local trinketSlot = invSlot - 12 -- Convert 13/14 to 1/2
 		local cd = GetTrinketCooldown(trinketSlot)
-		if cd ~= -1 then
+		if type(cd) == "table" then
 			return cd.cooldownRemainingMs / 1000
 		end
 	end
@@ -456,7 +456,7 @@ function TrinketMenu.ProcessAutoQueue(which)
 	local start,duration,enable
 	if TrinketMenu.hasNampower then
 		local cd = GetTrinketCooldown(which+1)
-		if cd ~= -1 then
+		if type(cd) == "table" then
 			enable = cd.itemHasActiveSpell
 			if cd.isOnIndividualCooldown == 1 then
 				start = cd.individualStartS
